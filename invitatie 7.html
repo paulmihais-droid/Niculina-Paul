@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Niculina & Paul - Altarul de Trandafiri</title>
+    <link href="https://fonts.googleapis.com" rel="stylesheet">
+    <style>
+        body, html { margin: 0; padding: 0; height: 100%; background: #1a0000; font-family: 'Montserrat', sans-serif; overflow-x: hidden; }
+        .rose-arch-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle, rgba(74,0,0,0.5) 0%, rgba(0,0,0,0.8) 100%); z-index: 10; pointer-events: none; }
+        .main-container { position: relative; width: 100vw; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 60px 20px; box-sizing: border-box; z-index: 20; }
+        .invitation-card { position: relative; width: 100%; max-width: 450px; background: rgba(255, 255, 255, 0.96); padding: 40px 30px; border-radius: 150px 150px 30px 30px; text-align: center; box-shadow: 0 0 50px rgba(212, 175, 55, 0.4); border: 3px solid #d4af37; display: none; max-height: 85vh; overflow-y: auto; }
+        h1 { font-family: 'Great Vibes', cursive; font-size: 3.5rem; color: #8b0000; margin: 10px 0; }
+        .highlight { color: #d4af37; font-weight: bold; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 1px; }
+        .instructions { text-align: left; font-size: 0.9rem; background: #fff5f5; padding: 15px; border-radius: 15px; border-left: 5px solid #b00000; margin: 20px 0; line-height: 1.6; color: #333; }
+        #start-btn { position: relative; padding: 25px 50px; font-family: 'Great Vibes', cursive; font-size: 2.2rem; background: #b00000; color: #fff; border: 2px solid #d4af37; border-radius: 60px; cursor: pointer; box-shadow: 0 0 30px #b00000; transition: transform 0.3s; z-index: 100; }
+        #start-btn:hover { transform: scale(1.05); }
+        .petal { position: fixed; top: -50px; z-index: 150; pointer-events: none; user-select: none; animation: fall linear forwards; }
+        @keyframes fall { 0% { transform: translateY(0) rotate(0deg) translateX(0); opacity: 1; } 100% { transform: translateY(110vh) rotate(720deg) translateX(100px); opacity: 0; } }
+        .audio-fix-btn { background: #d4af37; color: white; border: none; padding: 12px 25px; border-radius: 25px; margin-top: 20px; cursor: pointer; font-weight: bold; font-family: 'Montserrat', sans-serif; }
+    </style>
+</head>
+<body>
+
+<div class="rose-arch-bg"></div>
+
+<div class="main-container">
+    <button id="start-btn" onclick="revealAltar()">Deschide Altarul 🌹</button>
+
+    <div class="invitation-card" id="card">
+        <p>Ne-ați recunoscut?</p>
+        <p>Chiar noi suntem</p>
+        <h1>Niculina & Paul</h1>
+        <p><i>"Un suflet cald să mă-nțeleagă,<br>Ne-am căutat o viață-ntreagă,<br>Să fie a mea, să fie al meu,<br>Acum pornim uniți pe-același drum."</i></p>
+        <p class="highlight">... și ne căsătorim!</p>
+
+        <p>Ne-am găsit și nașii:<br><span class="highlight">[Domnica & Lucian]</span></p>
+
+        <p>Sâmbătă, <b>[Data]</b> ne vedem în <b>[Oraș]</b>,<br>
+        la Primărie pe la ora <b>[Ora]</b>,<br>iar peste <b>un</b> ceas la Biserica <b>[Nume Biserică]</b>.</p>
+
+        <div class="instructions">
+            <b>📜 Instrucțiuni de supraviețuire:</b><br>
+            • Trebuie să vii pus pe distracție!<br>
+            • Nu mânca nimic cu 3 zile înainte.<br>
+            • Dacă ai șofer, ia-l cu tine. Apa e opțională.<br>
+            • Dansul e obligatoriu! Fără pantofi strâmți.<br>
+            • Lăsați afacerile la ușă, avem de petrecut!
+        </div>
+
+        <p>Confirmați până la data de <b>[Dată Limită]</b>:</p>
+        <a href="tel:0726795937" style="text-decoration:none; color:#b00000; font-weight:bold; font-size:1.3rem; display:block; margin: 10px 0;">📞 Sună Confirmare</a>
+        
+        <button class="audio-fix-btn" onclick="playMusic()">Apasă aici dacă nu auzi muzica 🎵</button>
+    </div>
+</div>
+
+<<!-- Sursă audio stabilă de test -->
+<audio id="waltz" loop preload="auto">
+    <source src="https://image2url.com/r2/default/audio/1774026829821-a456d3f7-cebd-457c-86d0-33432b8722a5.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    function revealAltar() {
+        const btn = document.getElementById('start-btn');
+        const card = document.getElementById('card');
+        const audio = document.getElementById('waltz');
+        
+        // DEBLOCARE AUDIO CONTEXT (pentru browsere moderne)
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) {
+            const audioCtx = new AudioContext();
+            audioCtx.resume();
+        }
+
+        btn.style.display = 'none';
+        card.style.display = 'block';
+
+        // ÎNCERCARE REPETATĂ DE REDARE
+        if (audio) {
+            audio.volume = 0.5;
+            const playAudio = () => {
+                audio.play().then(() => {
+                    console.log("Redare reușită!");
+                }).catch(err => {
+                    console.log("Se mai încearcă o dată...");
+                    setTimeout(playAudio, 1000);
+                });
+            };
+            playAudio();
+        }
+
+        setInterval(createPetal, 200);
+    }
+
+    function createPetal() {
+        const p = document.createElement('div');
+        p.className = 'petal';
+        p.innerHTML = '🌹';
+        p.style.left = Math.random() * 100 + 'vw';
+        p.style.fontSize = (Math.random() * 10 + 15) + 'px';
+        p.style.animationDuration = (Math.random() * 3 + 4) + 's';
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 7000);
+    }
+</script>
+</body>
+</html>
